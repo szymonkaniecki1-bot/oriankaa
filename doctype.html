@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Orianka ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9ecb, #ffd6e8);
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 120px;
+            font-size: 48px;
+            color: #b30059;
+            animation: fadeIn 2s ease;
+        }
+
+        p {
+            font-size: 22px;
+            color: #5a0030;
+            margin-top: 10px;
+            animation: fadeIn 3s ease;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            animation: fadeIn 4s ease;
+        }
+
+        button {
+            padding: 18px 40px;
+            margin: 15px;
+            font-size: 22px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yes {
+            background: #ff2f7a;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 47, 122, 0.6);
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 47, 122, 0.9);
+        }
+
+        #no {
+            background: white;
+            color: #ff2f7a;
+            border: 2px solid #ff2f7a;
+        }
+
+        #no:hover {
+            transform: scale(1.1);
+        }
+
+        /* Serduszka */
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            color: red;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px); }
+            100% { transform: translateY(110vh); }
+        }
+
+        /* Ekran końcowy */
+        #final {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffb3d9;
+            color: #b30059;
+            font-size: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 1.5s ease;
+            z-index: 999;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Orianko… ❤️</h1>
+    <p>Chciałbym Cię o coś bardzo ważnego zapytać.</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="showFinal()">Zostaniesz moją Walentynką?</button>
+        <button id="no" onclick="alert('Ej no… przemyśl to jeszcze 😢')">Nie</button>
+    </div>
+
+    <div id="final">
+        ❤️ Wiedziałem, że powiesz TAK ❤️<br>
+        Jesteś absolutnie wyjątkowa!
+    </div>
+
+    <script>
+        // Spadające serduszka
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // Ekran końcowy
+        function showFinal() {
+            document.getElementById("final").style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>
